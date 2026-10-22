@@ -193,9 +193,13 @@ CARTOGRAPHER_ESTIMATE_BACKLASH CALIBRATE=no ITERATIONS=10 DELTA=0.2
 Run the touch calibration
 
 ```
-  MAX_VERIFY_RANGE (float, required): Maximum verification range
+  MAX_VERIFY_RANGE (float, default: computed: 2 × effective SAMPLE_RANGE): Maximum verification range between touch-probe medians. Must be at least effective SAMPLE_RANGE and at most 4 × effective SAMPLE_RANGE. Defaults to 2 × effective SAMPLE_RANGE when not specified.
+  SAMPLES (int, default: config 'touch.samples'): Number of samples per probe sequence. Cannot exceed configured [cartographer touch] max_samples.
+    Constraints: minimum: 3
+  SAMPLE_RANGE (float, default: config 'touch.sample_range'): Acceptable range between touch samples
+    Constraints: minimum: 0.001, maximum: 0.015
   MODEL (str, default: 'default'): Model name
-  SPEED (int, default: 2): Probing speed
+  SPEED (float, default: 2.0): Probing speed
     Constraints: minimum: 1, maximum: 5
   START (int, default: 500): Starting threshold
     Constraints: minimum: 100
@@ -207,7 +211,7 @@ Run the touch calibration
 
 **Example:**
 ```
-CARTOGRAPHER_TOUCH_CALIBRATE MAX_VERIFY_RANGE=<max_verify_range> MODEL=default SPEED=2 START=500 MAX=5000 VERIFICATION_SAMPLES=10
+CARTOGRAPHER_TOUCH_CALIBRATE SAMPLES=<samples> SAMPLE_RANGE=<sample_range> MODEL=default SPEED=2.0 START=500 MAX=5000 VERIFICATION_SAMPLES=10
 ```
 
 ## CARTOGRAPHER_TOUCH_MODEL
@@ -228,7 +232,15 @@ CARTOGRAPHER_TOUCH_MODEL
 
 Touch the bed to get the height offset at the current position.
 
-*This macro accepts no parameters.*
+```
+  MAX_SAMPLES (int, default: config 'touch.max_samples'): Per-call maximum number of touch attempts before giving up. Overrides the configured max_samples for this probe call only.
+    Constraints: minimum: 1
+```
+
+**Example:**
+```
+CARTOGRAPHER_TOUCH_PROBE MAX_SAMPLES=<max_samples>
+```
 
 ## CARTOGRAPHER_TOUCH_ACCURACY
 
